@@ -4,7 +4,7 @@
 const CASAMENTO = {
   noivo: "Bruno",
   noiva: "Lavínia",
-  data: "2027-08-07T09:00:00",          // ano-mês-diaThora:minuto
+  data: "2027-08-07T10:00:00",          // ano-mês-diaThora:minuto
   whatsapp: "5527999999999",            // TROCAR: DDI + DDD + número, só números (recebe as confirmações)
   chavesPix: [                          // chaves Pix para os presentes
     { tipo: "E-mail",  chave: "santoslavinia490@gmail.com" },
