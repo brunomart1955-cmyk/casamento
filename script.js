@@ -97,33 +97,42 @@ if (grade) {
 
 }
 
-// Galeria "Nosso pedido" -> lightbox com navegação
-const galeria = document.getElementById("galeria");
-if (galeria) {
-  const imgs = [...galeria.querySelectorAll("img")];
-  const lightbox = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lb-img");
-  let atual = 0;
+// Carrossel de fotos (página inicial)
+const carrossel = document.getElementById("carrossel");
+if (carrossel) {
+  const slides = carrossel.querySelector(".slides");
+  const total = slides.children.length;
+  const pontos = carrossel.querySelector(".car-pontos");
+  let atual = 0, timer;
 
-  const mostrar = i => {
-    atual = (i + imgs.length) % imgs.length;
-    lbImg.src = imgs[atual].src;
-    lbImg.alt = imgs[atual].alt;
+  pontos.innerHTML = Array.from({ length: total }, (_, i) =>
+    `<button aria-label="Foto ${i + 1}" data-i="${i}"></button>`).join("");
+
+  const ir = i => {
+    atual = (i + total) % total;
+    slides.style.transform = `translateX(-${atual * 100}%)`;
+    pontos.querySelectorAll("button").forEach((p, j) => p.classList.toggle("ativo", j === atual));
   };
-  const abrir = i => { mostrar(i); lightbox.classList.add("aberto"); lightbox.setAttribute("aria-hidden", "false"); };
-  const fechar = () => { lightbox.classList.remove("aberto"); lightbox.setAttribute("aria-hidden", "true"); };
+  const reiniciar = () => { clearInterval(timer); timer = setInterval(() => ir(atual + 1), 4500); };
 
-  imgs.forEach((img, i) => img.addEventListener("click", () => abrir(i)));
-  lightbox.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); mostrar(atual - 1); });
-  lightbox.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); mostrar(atual + 1); });
-  lightbox.querySelector(".lb-fechar").addEventListener("click", fechar);
-  lightbox.addEventListener("click", e => { if (e.target === lightbox) fechar(); });
-  document.addEventListener("keydown", e => {
-    if (!lightbox.classList.contains("aberto")) return;
-    if (e.key === "Escape") fechar();
-    if (e.key === "ArrowLeft") mostrar(atual - 1);
-    if (e.key === "ArrowRight") mostrar(atual + 1);
+  carrossel.querySelector(".car-prev").addEventListener("click", () => { ir(atual - 1); reiniciar(); });
+  carrossel.querySelector(".car-next").addEventListener("click", () => { ir(atual + 1); reiniciar(); });
+  pontos.addEventListener("click", e => {
+    if (e.target.dataset.i) { ir(Number(e.target.dataset.i)); reiniciar(); }
   });
+
+  // Arrastar no celular
+  let inicioX = null;
+  carrossel.addEventListener("touchstart", e => { inicioX = e.touches[0].clientX; }, { passive: true });
+  carrossel.addEventListener("touchend", e => {
+    if (inicioX === null) return;
+    const dx = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(dx) > 40) { ir(atual + (dx < 0 ? 1 : -1)); reiniciar(); }
+    inicioX = null;
+  });
+
+  ir(0);
+  reiniciar();
 }
 
 // Confirmação de presença -> abre o WhatsApp com a mensagem pronta

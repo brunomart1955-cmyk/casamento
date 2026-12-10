@@ -86,7 +86,6 @@ h2 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 16px; text-align: cente
 
 /* ---------- Bloco "Queridos" com foto ---------- */
 .querido { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.querido img { border-radius: var(--raio); width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--cor-azul-claro); }
 .querido h2 { text-align: left; }
 .querido p { font-size: 1.1rem; letter-spacing: .03em; }
 .versiculo { margin-top: 28px; padding-left: 16px; border-left: 2px solid var(--cor-dourado); color: var(--cor-texto-suave); }
@@ -194,58 +193,29 @@ h2 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 16px; text-align: cente
   border: 1px solid var(--cor-borda); border-radius: 10px; padding: 10px 14px; cursor: pointer;
 }
 
-/* ---------- Galeria (Nosso pedido) ---------- */
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+/* ---------- Carrossel (seção "Queridos") ---------- */
+.carrossel {
+  position: relative; overflow: hidden; border-radius: var(--raio);
+  aspect-ratio: 3 / 4; background: var(--cor-azul-claro);
 }
-.galeria .foto {
-  margin: 0; overflow: hidden; border-radius: var(--raio);
-  border: 1px solid var(--cor-borda); background: var(--cor-azul-claro);
-  cursor: pointer; position: relative;
+.carrossel .slides { display: flex; height: 100%; transition: transform .6s ease; }
+.carrossel .slides img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; }
+.car-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; border: none; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,.75); color: var(--cor-destaque);
+  font-size: 1.7rem; line-height: 1; display: grid; place-items: center;
+  transition: background .2s;
 }
-.galeria .foto img {
-  width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover;
-  transition: transform .4s ease;
+.car-nav:hover { background: #fff; }
+.car-prev { left: 12px; }
+.car-next { right: 12px; }
+.car-pontos { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.car-pontos button {
+  width: 10px; height: 10px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.55); transition: background .2s, transform .2s;
 }
-.galeria .foto.larga { grid-column: 1 / -1; }
-.galeria .foto.larga img { aspect-ratio: 16 / 9; }
-.galeria .foto:hover img { transform: scale(1.05); }
-@media (max-width: 720px) {
-  .galeria { grid-template-columns: 1fr 1fr; }
-  .galeria .foto.larga { grid-column: 1 / -1; }
-}
-@media (max-width: 480px) { .galeria { grid-template-columns: 1fr; } }
-
-/* ---------- Lightbox ---------- */
-.lightbox {
-  position: fixed; inset: 0; z-index: 60;
-  background: rgba(25, 32, 46, .92);
-  display: none; place-items: center; padding: 24px;
-}
-.lightbox.aberto { display: grid; }
-.lightbox .lb-img {
-  max-width: min(92vw, 900px); max-height: 86vh;
-  border-radius: var(--raio); box-shadow: 0 20px 60px rgba(0,0,0,.5);
-  animation: lb-in .25s ease;
-}
-@keyframes lb-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
-.lb-fechar, .lb-nav {
-  position: fixed; background: rgba(255,255,255,.12); color: #fff;
-  border: none; cursor: pointer; border-radius: 999px;
-  width: 48px; height: 48px; font-size: 1.5rem; line-height: 1;
-  display: grid; place-items: center; transition: background .2s;
-}
-.lb-fechar:hover, .lb-nav:hover { background: rgba(255,255,255,.28); }
-.lb-fechar { top: 20px; right: 20px; font-size: 1.9rem; }
-.lb-nav { top: 50%; transform: translateY(-50%); }
-.lb-prev { left: 20px; }
-.lb-next { right: 20px; }
-@media (max-width: 560px) {
-  .lb-nav { top: auto; bottom: 20px; transform: none; }
-  .lb-prev { left: 30%; } .lb-next { right: 30%; }
-}
+.car-pontos button.ativo { background: #fff; transform: scale(1.25); }
 
 /* ---------- Rodapé ---------- */
 footer { text-align: center; padding: 40px 16px; color: var(--cor-texto-suave); font-size: .9rem; }
