@@ -138,14 +138,38 @@ if (carrossel) {
 // Confirmação de presença -> abre o WhatsApp com a mensagem pronta
 const form = document.getElementById("form-rsvp");
 if (form) {
+  const campoPessoas = document.getElementById("campo-pessoas");
+  const acompanhantes = document.getElementById("acompanhantes");
+
+  // Mostra um campo de nome obrigatório para cada acompanhante
+  const atualizarAcompanhantes = () => {
+    const vai = form.elements.presenca.value === "sim";
+    const qtd = vai ? Number(form.elements.pessoas.value) - 1 : 0;
+    campoPessoas.hidden = !vai;
+    acompanhantes.hidden = qtd === 0;
+    while (acompanhantes.children.length > qtd) acompanhantes.lastElementChild.remove();
+    while (acompanhantes.children.length < qtd) {
+      const n = acompanhantes.children.length + 1;
+      const label = document.createElement("label");
+      label.innerHTML = `Nome completo do acompanhante ${n}
+        <input type="text" name="acompanhante" required pattern=".*\\S.*" title="Escreva o nome de quem vai com você" placeholder="Quem vai com você?">`;
+      acompanhantes.appendChild(label);
+    }
+  };
+  form.addEventListener("change", atualizarAcompanhantes);
+  window.addEventListener("pageshow", atualizarAcompanhantes);
+  atualizarAcompanhantes();
+
   form.addEventListener("submit", e => {
     e.preventDefault();
     const f = new FormData(form);
     const vai = f.get("presenca") === "sim";
-    let msg = `Olá! Aqui é *${f.get("nome")}*.\n`;
+    let msg = `Olá! Aqui é *${f.get("nome")}*.\nRelação com os noivos: ${f.get("relacao")}\n`;
     msg += vai
       ? `✅ Confirmo minha presença no casamento!\nTotal de pessoas: ${f.get("pessoas")}`
       : `❌ Infelizmente não poderei comparecer ao casamento.`;
+    const nomes = f.getAll("acompanhante");
+    if (nomes.length) msg += `\nQuem vai comigo:\n${nomes.map(n => `- ${n.trim()}`).join("\n")}`;
     if (f.get("recado")) msg += `\n\nRecado: ${f.get("recado")}`;
     window.open(`https://wa.me/${CASAMENTO.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
   });

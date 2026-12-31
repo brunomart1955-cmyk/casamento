@@ -30,6 +30,18 @@
           <input type="text" name="nome" required placeholder="Ex: Maria Silva">
         </label>
 
+        <label>Relação com os noivos
+          <select name="relacao" required>
+            <option value="">Selecione...</option>
+            <option>Família da noiva</option>
+            <option>Família do noivo</option>
+            <option>Amigo(a) da noiva</option>
+            <option>Amigo(a) do noivo</option>
+            <option>Amigo(a) dos dois</option>
+            <option>Outro</option>
+          </select>
+        </label>
+
         <div>
           <p style="font-size:.9rem;font-weight:500;margin-bottom:6px">Você vai?</p>
           <div class="opcoes">
@@ -38,12 +50,15 @@
           </div>
         </div>
 
-        <label>Quantas pessoas (incluindo você)?
+        <label id="campo-pessoas">Quantas pessoas (incluindo você)?
           <select name="pessoas">
             <option>1</option><option>2</option><option>3</option>
             <option>4</option><option>5</option>
           </select>
         </label>
+
+        <!-- Um campo por acompanhante, criado pelo script.js quando há mais de 1 pessoa -->
+        <div class="acompanhantes" id="acompanhantes" hidden></div>
 
         <label>Recado para os noivos (opcional)
           <textarea name="recado" rows="3" placeholder="Deixe uma mensagem carinhosa..."></textarea>

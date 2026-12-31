@@ -8,7 +8,6 @@ const CASAMENTO = {
   whatsapp: "5527999999999",            // TROCAR: DDI + DDD + número, só números (recebe as confirmações)
   chavesPix: [                          // chaves Pix para os presentes
     { tipo: "E-mail",  chave: "santoslavinia490@gmail.com" },
-    { tipo: "Celular", chave: "27995839697", exibir: "(27) 99583-9697" },
   ],
   nomePix: "Lavínia Santos",            // nome do titular (como aparece no banco)
 };
